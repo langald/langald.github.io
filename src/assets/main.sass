@@ -1,0 +1,31 @@
+@use 'sass:color'
+@use 'base'
+@use 'variables' as *
+
+#app
+  max-width: 1280px
+  margin: 0 auto
+  padding: 2rem
+  font-weight: normal
+
+a,
+.green
+  text-decoration: none
+  color: $color-accent
+  transition: 0.4s
+  padding: 3px
+
+a
+  @media (hover: hover)
+    &:hover
+      background-color: color.change($color-accent, $alpha: 0.2)
+
+@include desktop
+  body
+    display: flex
+    place-items: center
+
+  #app
+    display: grid
+    grid-template-columns: 1fr 1fr
+    padding: 0 2rem

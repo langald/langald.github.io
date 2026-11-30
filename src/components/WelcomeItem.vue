@@ -12,76 +12,65 @@
   </div>
 </template>
 
-<style scoped>
-.item {
-  margin-top: 2rem;
-  display: flex;
-  position: relative;
-}
+<style scoped lang="sass">
+@use '@/assets/variables' as *
 
-.details {
-  flex: 1;
-  margin-left: 1rem;
-}
+$icon-size: 50px
+$icon-offset: calc($icon-size / 2)
 
-i {
-  display: flex;
-  place-items: center;
-  place-content: center;
-  width: 32px;
-  height: 32px;
+.item
+  margin-top: 2rem
+  display: flex
+  position: relative
 
-  color: var(--color-text);
-}
+  @include desktop
+    margin-top: 0
+    padding: 0.4rem 0 1rem calc(var(--section-gap) / 2)
 
-h3 {
-  font-size: 1.2rem;
-  font-weight: 500;
-  margin-bottom: 0.4rem;
-  color: var(--color-heading);
-}
+    &:before,
+    &:after
+      content: ' '
+      border-left: 1px solid var(--color-border)
+      position: absolute
+      left: 0
+      height: calc(50% - $icon-offset)
 
-@media (min-width: 1024px) {
-  .item {
-    margin-top: 0;
-    padding: 0.4rem 0 1rem calc(var(--section-gap) / 2);
-  }
+    &:before
+      bottom: calc(50% + $icon-offset)
 
-  i {
-    top: calc(50% - 25px);
-    left: -26px;
-    position: absolute;
-    border: 1px solid var(--color-border);
-    background: var(--color-background);
-    border-radius: 8px;
-    width: 50px;
-    height: 50px;
-  }
+    &:after
+      top: calc(50% + $icon-offset)
 
-  .item:before {
-    content: ' ';
-    border-left: 1px solid var(--color-border);
-    position: absolute;
-    left: 0;
-    bottom: calc(50% + 25px);
-    height: calc(50% - 25px);
-  }
+    &:first-of-type:before,
+    &:last-of-type:after
+      display: none
 
-  .item:after {
-    content: ' ';
-    border-left: 1px solid var(--color-border);
-    position: absolute;
-    left: 0;
-    top: calc(50% + 25px);
-    height: calc(50% - 25px);
-  }
+.details
+  flex: 1
+  margin-left: 1rem
 
-  .item:first-of-type:before {
-    display: none;
-  }
+i
+  display: flex
+  place-items: center
+  place-content: center
+  width: 32px
+  height: 32px
 
-  .item:last-of-type:after {
-    display: none;
-  }
-}
+  color: var(--color-text)
+
+  @include desktop
+    top: calc(50% - $icon-offset)
+    left: -26px
+    position: absolute
+    border: 1px solid var(--color-border)
+    background: var(--color-background)
+    border-radius: 8px
+    width: $icon-size
+    height: $icon-size
+
+h3
+  font-size: 1.2rem
+  font-weight: 500
+  margin-bottom: 0.4rem
+  color: var(--color-heading)
 </style>
