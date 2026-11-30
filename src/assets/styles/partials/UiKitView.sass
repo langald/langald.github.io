@@ -1,0 +1,83 @@
+// Colors and font of the style guide sheet itself; they are not design system tokens
+$sheet-background: #fff
+$sheet-text: #000
+$sheet-font: ('Inter', sans-serif)
+
+.ui-kit
+  display: grid
+  align-items: start
+  gap: 64px
+  min-height: 100vh
+  padding: 70px 16px
+  background-color: $sheet-background
+
+  &__page-title
+    position: absolute
+    overflow: hidden
+    clip-path: inset(50%)
+    width: 1px
+    height: 1px
+    white-space: nowrap
+
+  &__title
+    font-family: $sheet-font
+    font-size: 2.25rem
+    color: $sheet-text
+
+  &__sample
+    overflow-wrap: break-word
+
+  // Vertical spacing between the samples, as in Figma
+  .h1
+    margin-top: 32px
+
+  .h2
+    margin-top: 13px
+
+  .h3
+    margin-top: 17px
+
+  .h4
+    margin-top: 9px
+
+  .h5
+    margin-top: 20px
+
+  .h6
+    margin-top: 28px
+
+  .text-lg
+    margin-top: 117px
+
+  .text
+    margin-top: 7px
+
+  &__palette
+    display: grid
+    gap: 44px
+    margin-top: 39px
+
+  &__row
+    display: flex
+    flex-wrap: wrap
+    gap: 18px
+    padding: 0
+    list-style: none
+
+  &__swatch
+    display: grid
+    place-items: center
+    width: 120px
+    aspect-ratio: 1
+    font-family: $sheet-font
+    font-size: 1.5rem
+    color: $sheet-text
+
+    &--dark
+      color: $sheet-background
+
+@media (min-width: 1280px)
+  .ui-kit
+    grid-template-columns: minmax(0, 850px) auto
+    column-gap: 0
+    padding-inline: 98px

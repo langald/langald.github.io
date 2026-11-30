@@ -1,4 +1,4 @@
-import './assets/main.sass'
+import './assets/styles/global.sass'
 
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'

@@ -1,0 +1,33 @@
+// Typography tokens from the Figma text styles.
+// Sass only: this file must not emit any CSS.
+
+@use 'sass:map'
+@use 'sass:math'
+
+$font-family-base: ('Noto Sans', sans-serif)
+
+$font-weight-regular: 400
+$font-weight-bold: 700
+
+// Figma line height is "Auto" and letter spacing is 0 in every style
+$line-height-base: normal
+$letter-spacing-base: 0
+
+// Font sizes are in rem, so they follow the user's browser setting
+@function rem($px)
+  @return math.div($px, 16) * 1rem
+
+$text-styles: ('header1': (size: rem(96), weight: $font-weight-regular), 'header2': (size: rem(60), weight: $font-weight-regular), 'header3': (size: rem(42), weight: $font-weight-regular), 'header4': (size: rem(32), weight: $font-weight-regular), 'header5': (size: rem(26), weight: $font-weight-regular), 'header6': (size: rem(20), weight: $font-weight-bold), 'text-lg': (size: rem(20), weight: $font-weight-regular), 'text': (size: rem(16), weight: $font-weight-regular))
+
+// Usage: @include text-style('header3')
+@mixin text-style($name)
+  @if not map.has-key($text-styles, $name)
+    @error "Unknown text style `#{$name}`. Available: #{map.keys($text-styles)}"
+
+  $style: map.get($text-styles, $name)
+
+  font-family: $font-family-base
+  font-size: map.get($style, size)
+  font-weight: map.get($style, weight)
+  line-height: $line-height-base
+  letter-spacing: $letter-spacing-base

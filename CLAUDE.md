@@ -20,7 +20,7 @@ Unit tests (Vitest, jsdom). `test:unit` starts in watch mode in an interactive t
 
 ```sh
 npm run test:unit -- --run                                              # single pass
-npm run test:unit -- --run src/components/__tests__/HelloWorld.spec.ts  # one file
+npm run test:unit -- --run src/path/__tests__/Name.spec.ts  # one file
 npm run test:unit -- --run -t "renders properly"                        # by test name
 ```
 
@@ -42,7 +42,8 @@ Vue 3 + TypeScript SPA built with Vite, using `<script setup lang="ts">`. `src/m
 - **Routing** (`src/router/index.ts`): HTML5 history mode. `HomeView` is imported eagerly; other routes use dynamic `import()` for code splitting.
 - **State**: Pinia stores in `src/stores/`, written in setup-function style.
 - **Imports**: `@/` maps to `src/`. The alias is set in both `vite.config.ts` (which `vitest.config.ts` merges) and `tsconfig.app.json`.
-- **Styles**: Sass in the indented syntax (`.sass`, not SCSS), compiled by `sass-embedded`. `npm run format` (Prettier) does not format it. `main.ts` imports `src/assets/main.sass`, which loads `_base.sass`. Component styles use `<style scoped lang="sass">`. Shared Sass variables and mixins (such as the `desktop` breakpoint) are in `src/assets/_variables.sass`; load them with `@use '@/assets/variables' as *` (no semicolon). Keep that file free of CSS output. Use `@use`, not `@import`.
+- **Styles**: Sass in the indented syntax (`.sass`, not SCSS), compiled by `sass-embedded`. `npm run format` (Prettier) does not format it. The design system in `src/assets/design-system/` follows Figma. In components, load it with `@use '@/assets/design-system' as ds` (no semicolon) for color tokens and the `ds.text-style()` mixin; keep that entry point free of CSS output. All global CSS (a minimal reset, color custom properties, text styles) is in `src/assets/styles/global.sass`, imported once by `main.ts`. Use `@use`, not `@import`.
+- **Style files**: never write styles inside a `.vue` file. Put the specific styles of each page, section or component in its own `.sass` file in `src/assets/styles/partials/`, not next to the component, with the same name as the component (`HeroSection.vue` and `HeroSection.sass`), and connect it with `<style scoped lang="sass" src="@/assets/styles/partials/HeroSection.sass"></style>`.
 
 ## TypeScript and linting
 

@@ -1,0 +1,30 @@
+// Global CSS of the design system. Import it once, from main.ts.
+@use '../design-system' as ds
+
+// Minimal reset: all spacing comes from component styles
+*,
+*::before,
+*::after
+  box-sizing: border-box
+  margin: 0
+
+:root
+  @each $name, $value in ds.$colors
+    --#{$name}: #{$value}
+
+body
+  @include ds.text-style('text')
+  color: var(--primary)
+  background-color: var(--background)
+
+@for $level from 1 through 6
+  h#{$level},
+  .h#{$level}
+    @include ds.text-style('header#{$level}')
+
+p,
+.text
+  @include ds.text-style('text')
+
+.text-lg
+  @include ds.text-style('text-lg')
