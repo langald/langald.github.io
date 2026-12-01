@@ -3,8 +3,8 @@ import heroIllustration from '@/assets/images/hero-illustration.svg'
 </script>
 
 <template>
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero__container">
+  <section class="section hero" aria-labelledby="hero-title">
+    <div class="container hero__container">
       <div class="hero__text">
         <h1 id="hero-title" class="hero__title">
           <span class="hero__intro">My name is </span>

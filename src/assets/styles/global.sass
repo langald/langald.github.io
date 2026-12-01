@@ -28,3 +28,20 @@ p,
 
 .text-lg
   @include ds.text-style('text-lg')
+
+// A full-width page section. Put .container inside it.
+// A block that needs other paddings overrides them in its own partial.
+.section
+  display: flex
+  flex-direction: column
+  width: 100%
+  padding: ds.$section-space ds.$gutter
+
+  @include ds.tablet-up
+    padding: ds.$section-space-wide ds.$gutter-wide
+
+// The centered content column of a section
+.container
+  width: 100%
+  max-width: ds.$container-max-width
+  margin-inline: auto

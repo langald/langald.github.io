@@ -2,13 +2,11 @@
 
 // Figma node 17:134. The top padding is the room for the site header.
 .hero
-  display: flex
-  flex-direction: column
   justify-content: center
-  padding: 120px 20px 48px
+  padding-block: 120px 48px
 
   @include ds.tablet-up
-    padding: 165px 40px 80px
+    padding-block: 165px 80px
 
   @include ds.desktop-up
     // One full screen, but no taller than the 1080px frame
@@ -21,9 +19,6 @@
   flex-direction: column
   align-items: center
   gap: 40px
-  width: 100%
-  max-width: 1600px
-  margin-inline: auto
 
   @include ds.desktop-up
     flex-direction: row

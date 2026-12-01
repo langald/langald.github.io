@@ -2,21 +2,16 @@
 
 // Figma node 17:135
 .skills
-  display: flex
-  flex-direction: column
-  padding: 64px 20px
   background-color: ds.$color-background2
 
   @include ds.tablet-up
-    padding: 100px
+    // Wider than the shared side padding
+    padding-inline: 100px
 
 .skills__container
   display: flex
   flex-direction: column
   gap: 40px
-  width: 100%
-  max-width: 1600px
-  margin-inline: auto
 
   @include ds.tablet-up
     gap: 100px
