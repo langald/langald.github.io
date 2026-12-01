@@ -31,6 +31,25 @@ test.describe('/ui-kit', () => {
     }
   })
 
+  test('uses the mobile font sizes on narrow screens', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 })
+
+    const samples = [
+      ['H1 Header 1', '42px'],
+      ['H2 Header 2', '36px'],
+      ['H3 Header 3', '30px'],
+      ['H4 Header 4', '28px'],
+      ['H5 Header 5', '24px'],
+      ['H6 Header 6', '20px'],
+      ['p Text Large', '20px'],
+      ['p Text', '16px'],
+    ] as const
+
+    for (const [text, fontSize] of samples) {
+      await expect(page.getByText(text, { exact: true })).toHaveCSS('font-size', fontSize)
+    }
+  })
+
   test('shows the color swatches', async ({ page }) => {
     await expect(page.getByRole('heading', { name: 'Colors' })).toBeVisible()
 

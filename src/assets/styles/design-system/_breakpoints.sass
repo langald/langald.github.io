@@ -1,0 +1,8 @@
+// Sass only: this file must not emit any CSS.
+
+// Figma has mobile and desktop type sizes but no breakpoint; this value is a project decision
+$breakpoint-tablet: 768px
+
+@mixin tablet-up
+  @media (min-width: $breakpoint-tablet)
+    @content

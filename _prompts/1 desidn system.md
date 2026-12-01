@@ -5,3 +5,6 @@
 
 Создай страницу по этому макету на роуте /ui-kit
 @https://www.figma.com/design/WgHCg0Q6XgXaQmRJuXTSgC/1PaidProjectPortfolioDesignCopy?node-id=4-3&m=dev
+
+Для мобильных экранов используй эти значения шрифтов
+@https://www.figma.com/design/WgHCg0Q6XgXaQmRJuXTSgC/1PaidProjectPortfolioDesignCopy?node-id=39-56&m=dev

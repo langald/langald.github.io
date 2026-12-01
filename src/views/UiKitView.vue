@@ -39,34 +39,36 @@ onMounted(() => {
 
 <template>
   <main class="ui-kit">
-    <h1 class="ui-kit__page-title">UI Kit</h1>
+    <h1 class="ui-kit__title ui-kit__page-title">UI Kit</h1>
 
-    <section aria-labelledby="ui-kit-typography">
-      <h2 id="ui-kit-typography" class="ui-kit__title">Typography</h2>
-      <p
-        v-for="sample in textSamples"
-        :key="sample.className"
-        :class="['ui-kit__sample', sample.className]"
-      >
-        {{ sample.label }}
-      </p>
-    </section>
+    <div class="ui-kit__columns">
+      <section class="ui-kit__typography" aria-labelledby="ui-kit-typography">
+        <h2 id="ui-kit-typography" class="ui-kit__title">Typography</h2>
+        <p
+          v-for="sample in textSamples"
+          :key="sample.className"
+          :class="['ui-kit__sample', sample.className]"
+        >
+          {{ sample.label }}
+        </p>
+      </section>
 
-    <section aria-labelledby="ui-kit-colors">
-      <h2 id="ui-kit-colors" class="ui-kit__title">Colors</h2>
-      <div class="ui-kit__palette">
-        <ul v-for="row in colorRows" :key="row.name" class="ui-kit__row" :aria-label="row.name">
-          <li
-            v-for="token in row.tokens"
-            :key="token"
-            :class="['ui-kit__swatch', { 'ui-kit__swatch--dark': token === 'primary' }]"
-            :style="{ backgroundColor: `var(--${token})` }"
-          >
-            {{ hexByToken[token] }}
-          </li>
-        </ul>
-      </div>
-    </section>
+      <section class="ui-kit__colors" aria-labelledby="ui-kit-colors">
+        <h2 id="ui-kit-colors" class="ui-kit__title">Colors</h2>
+        <div class="ui-kit__palette">
+          <ul v-for="row in colorRows" :key="row.name" class="ui-kit__row" :aria-label="row.name">
+            <li
+              v-for="token in row.tokens"
+              :key="token"
+              :class="['ui-kit__swatch', { 'ui-kit__swatch--dark': token === 'primary' }]"
+              :style="{ backgroundColor: `var(--${token})` }"
+            >
+              {{ hexByToken[token] }}
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
   </main>
 </template>
 
