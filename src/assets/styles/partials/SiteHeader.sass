@@ -1,0 +1,82 @@
+@use '@/assets/styles/design-system' as ds
+
+// Lies over the first screen, which reserves the space for it
+.site-header
+  position: absolute
+  z-index: 1
+  top: 0
+  left: 50%
+  translate: -50% 0
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 16px
+  width: 100%
+  max-width: 1920px
+  padding: 24px 20px
+  // The highlight of the last link is wider than the link itself
+  overflow-x: clip
+
+  @include ds.tablet-up
+    padding: 40px
+
+.site-header__logo
+  font-family: ds.$font-family-logo
+  font-size: ds.rem(48)
+  line-height: normal
+  color: ds.$color-accent2
+  text-decoration: none
+
+  @include ds.tablet-up
+    padding-inline: 44px
+    font-size: ds.rem(68)
+
+.site-header__links
+  display: flex
+  gap: 24px
+  padding: 0
+  list-style: none
+
+  @include ds.tablet-up
+    gap: 48px
+
+.site-header__link
+  @include ds.text-style('header5')
+  position: relative
+  // Keeps the ::before layer between the text and the page background
+  isolation: isolate
+  display: block
+  color: ds.$color-primary
+  text-decoration: none
+
+  // Brush stroke (Figma node 25:469), 148x61 around a 66px wide label at 26px.
+  // Sized in em and %, so it follows the font size and the label length.
+  &::before
+    content: ''
+    position: absolute
+    z-index: -1
+    top: calc(50% - 0.08em)
+    left: calc(50% - 0.31em)
+    // Narrower on phones, so it stays clear of the logo and the screen edge
+    width: calc(100% + 1.6em)
+    height: 2.36em
+    translate: -50% -50%
+    background: url('@/assets/images/nav-highlight.svg') center / 100% 100% no-repeat
+    pointer-events: none
+    // Hidden by clipping from the right; opening the clip paints the stroke left to right
+    clip-path: inset(0 100% 0 0)
+    transition: clip-path 0.3s ease-in
+
+    @include ds.tablet-up
+      width: calc(100% + 3.17em)
+
+  &:hover::before,
+  &:focus-visible::before
+    clip-path: inset(0)
+    transition: clip-path 0.45s ease-out
+
+  @media (prefers-reduced-motion: reduce)
+    &::before,
+    &:hover::before,
+    &:focus-visible::before
+      transition: none

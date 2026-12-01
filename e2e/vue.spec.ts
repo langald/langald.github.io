@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test'
 // https://playwright.dev/docs/intro
 test('visits the app root url', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('main')).toHaveText('Home view')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('My name is Larissa Angald')
 })
 
 test.describe('/ui-kit', () => {

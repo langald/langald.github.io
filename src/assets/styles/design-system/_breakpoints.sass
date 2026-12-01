@@ -2,7 +2,13 @@
 
 // Figma has mobile and desktop type sizes but no breakpoint; this value is a project decision
 $breakpoint-tablet: 768px
+// From this width the two-column layouts fit side by side; also a project decision
+$breakpoint-desktop: 1200px
 
 @mixin tablet-up
   @media (min-width: $breakpoint-tablet)
+    @content
+
+@mixin desktop-up
+  @media (min-width: $breakpoint-desktop)
     @content

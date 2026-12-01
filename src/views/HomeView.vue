@@ -1,5 +1,12 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import HeroSection from '@/components/HeroSection.vue'
+import SiteHeader from '@/components/SiteHeader.vue'
+</script>
 
 <template>
-  <main>Home view</main>
+  <SiteHeader />
+
+  <main>
+    <HeroSection />
+  </main>
 </template>

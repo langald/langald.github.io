@@ -8,3 +8,7 @@
 
 Для мобильных экранов используй эти значения шрифтов
 @https://www.figma.com/design/WgHCg0Q6XgXaQmRJuXTSgC/1PaidProjectPortfolioDesignCopy?node-id=39-56&m=dev
+
+Сверстай, пожалуйста, первую секцию этого макета
+@https://www.figma.com/design/WgHCg0Q6XgXaQmRJuXTSgC/1PaidProjectPortfolioDesignCopy?node-id=1-2&m=dev
+В хэдере есть ссылки, оставь их пока заглушками, ссылка в виде текста, а при наведении мыши появляется фоновое изображение, как показано для первой ссылки, добавь анимацию для этого эффекта.
