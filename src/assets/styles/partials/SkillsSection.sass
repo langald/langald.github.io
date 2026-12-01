@@ -1,0 +1,73 @@
+@use '@/assets/styles/design-system' as ds
+
+// Figma node 17:135
+.skills
+  display: flex
+  flex-direction: column
+  padding: 64px 20px
+  background-color: ds.$color-background2
+
+  @include ds.tablet-up
+    padding: 100px
+
+.skills__container
+  display: flex
+  flex-direction: column
+  gap: 40px
+  width: 100%
+  max-width: 1600px
+  margin-inline: auto
+
+  @include ds.tablet-up
+    gap: 100px
+
+.skills__title
+  @include ds.text-style('header3')
+
+  @include ds.tablet-up
+    min-height: 78px
+
+.skills__list
+  display: flex
+  flex-wrap: wrap
+  justify-content: center
+  gap: 40px 24px
+  padding: 0
+  list-style: none
+
+  @include ds.tablet-up
+    gap: 80px 60px
+
+.skills__item
+  display: flex
+  flex-direction: column
+  align-items: center
+  justify-content: space-between
+  height: 138px
+
+.skills__item--inset
+  padding-block: 2px
+
+.skills__icon
+  display: flex
+
+// Two icons come as a drawing plus the shape that clips it
+.skills__icon--tailwind,
+.skills__icon--figma
+  mask-position: 0 0
+  mask-repeat: no-repeat
+
+.skills__icon--tailwind
+  mask-image: url('@/assets/images/skills/tailwind-mask.svg')
+  mask-size: 106px 63.6px
+  // The frame is 1.2px taller than the drawing
+  padding-bottom: 1.18px
+
+.skills__icon--figma
+  mask-image: url('@/assets/images/skills/figma-mask.svg')
+  mask-size: 53.333px 80px
+  padding-right: 0.67px
+
+.skills__name
+  @include ds.text-style('header5')
+  white-space: nowrap
