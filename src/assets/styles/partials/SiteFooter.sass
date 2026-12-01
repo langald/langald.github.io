@@ -1,0 +1,56 @@
+@use '@/assets/styles/design-system' as ds
+
+// Figma node 33:542
+.site-footer
+  background-color: ds.$color-background2
+
+.site-footer__container
+  display: flex
+  flex-direction: column
+  align-items: center
+  gap: 40px
+
+  @include ds.tablet-up
+    gap: 60px
+
+.site-footer__contacts
+  display: flex
+  gap: 40px
+  padding: 0
+  list-style: none
+
+.site-footer__link
+  display: flex
+  color: ds.$color-primary
+  transition: color 0.2s ease
+
+  &:hover,
+  &:focus-visible
+    color: ds.$color-accent2
+
+  &:focus-visible
+    outline: 2px solid ds.$color-accent2
+    outline-offset: 4px
+
+// The icons are drawn as masks, so they take the color of the link
+.site-footer__icon
+  width: 60px
+  height: 60px
+  background-color: currentColor
+  mask-position: center
+  mask-repeat: no-repeat
+  mask-size: contain
+
+  // This mode replaces background colors, which would hide the icons
+  @media (forced-colors: active)
+    background-color: LinkText
+
+.site-footer__icon--telegram
+  mask-image: url('@/assets/images/contacts/telegram.svg')
+
+.site-footer__icon--email
+  mask-image: url('@/assets/images/contacts/email.svg')
+
+.site-footer__copyright
+  @include ds.text-style('text-lg')
+  text-align: center
