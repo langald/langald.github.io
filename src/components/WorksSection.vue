@@ -1,35 +1,144 @@
 <script setup lang="ts">
 import goGuideImage from '@/assets/images/works/go-guide.jpg'
 import parkingMeterImage from '@/assets/images/works/parking-meter.jpg'
+import nextEcoEnergyImage from '@/assets/images/works/nextEcoEnergy.jpg'
+import rnaImage from '@/assets/images/works/rna.jpg'
+import vanImage from '@/assets/images/works/van.jpg'
+import spectechnikaImage from '@/assets/images/works/spectechnika.jpg'
+import megapolisCarImage from '@/assets/images/works/megapolis-car.jpg'
+import tourboxImage from '@/assets/images/works/tb.jpg'
+import goldnetImage from '@/assets/images/works/goldnet.jpg'
+import accordPitchDohaImage from '@/assets/images/works/adp.jpg'
+import getRussianVisaImage from '@/assets/images/works/grv.jpg'
+import kaspiInsuranceImage from '@/assets/images/works/aiig.png'
+import esentaiGourmetImage from '@/assets/images/works/eg.jpg'
+import skGrantImage from '@/assets/images/works/sk.jpg'
+import kopilkaImage from '@/assets/images/works/kopilka.jpg'
 
 interface Work {
   id: number
   title: string
   image: string
   tags: string[]
-  year: number
+  year: number | string
 }
 
-// Placeholder content from the design: the real works and images will replace it
-const placeholder = {
-  title: 'Development of the client-side part for the Parking Meter project',
-  tags: ['Vue', 'Sass'],
-  year: 2021,
-}
+const fullStackTags = ['Laravel', 'PHP', 'Backpack']
+const fullStackTitle = 'Development of the server-side, client-side, admin panel parts for the'
 
 const works: Work[] = [
-  { ...placeholder, id: 1, image: parkingMeterImage },
-  { ...placeholder, id: 2, image: goGuideImage },
-  { ...placeholder, id: 3, image: parkingMeterImage },
-  { ...placeholder, id: 4, image: goGuideImage },
-  { ...placeholder, id: 5, image: parkingMeterImage },
+  {
+    id: 1,
+    title: 'Development of the client-side part for the Go&Guide project',
+    tags: ['Vue', 'Sass', 'Rest API'],
+    year: 2022,
+    image: goGuideImage,
+  },
+  {
+    id: 2,
+    title: 'Development of the client-side part for the Parking Meter project',
+    tags: ['Vue', 'Sass', 'Rest API'],
+    year: 2021,
+    image: parkingMeterImage,
+  },
+  {
+    id: 3,
+    title: 'Development of the client-side part for the Next Eco Energy project',
+    tags: ['Vue', 'Sass'],
+    year: 2021,
+    image: nextEcoEnergyImage,
+  },
+  {
+    id: 4,
+    title: 'Development of the client-side part for the RNA Energy project',
+    tags: ['Vue', 'Sass'],
+    year: 2021,
+    image: rnaImage,
+  },
+  {
+    id: 5,
+    title: 'Development of the client-side part for the VAN Energy project',
+    tags: ['Vue', 'Sass'],
+    year: 2021,
+    image: vanImage,
+  },
+  {
+    id: 6,
+    title: 'Development of the client-side part for the Spectechnika project',
+    tags: ['Gulp', 'JavaScript', 'Sass'],
+    year: 2020,
+    image: spectechnikaImage,
+  },
+  {
+    id: 7,
+    title: `${fullStackTitle} Мегаполис.Автошкола project`,
+    tags: [...fullStackTags, 'Vue', 'Vuex', 'Sass'],
+    year: 2020,
+    image: megapolisCarImage,
+  },
+  {
+    id: 8,
+    title: `${fullStackTitle} Tourbox project`,
+    tags: [...fullStackTags, 'Vue', 'Vuex', 'Sass'],
+    year: 2020,
+    image: tourboxImage,
+  },
+  {
+    id: 9,
+    title: `${fullStackTitle} Goldnet Market project`,
+    tags: [...fullStackTags, 'Vue', 'Vuex', 'Sass'],
+    year: 2020,
+    image: goldnetImage,
+  },
+  {
+    id: 10,
+    title: `${fullStackTitle} Accord Pitch Doha project`,
+    tags: [...fullStackTags, 'Gulp', 'Sass'],
+    year: 2020,
+    image: accordPitchDohaImage,
+  },
+  {
+    id: 11,
+    title: `${fullStackTitle} GetRussianVisa project`,
+    tags: [...fullStackTags, 'AngularJs'],
+    year: 2019,
+    image: getRussianVisaImage,
+  },
+  {
+    id: 12,
+    title: 'Development of the client-side part for the Kaspi Insurance project',
+    tags: ['Nuxt', 'Rest API'],
+    year: 2019,
+    image: kaspiInsuranceImage,
+  },
+  {
+    id: 13,
+    title: 'Website layout for the Esentai Gourmet project',
+    tags: ['Html', 'Css', 'JavaScript'],
+    year: 2018,
+    image: esentaiGourmetImage,
+  },
+  {
+    id: 14,
+    title: 'Development of the client-side part for the СК-Грант project',
+    tags: ['Vue', 'Rest API'],
+    year: 2018,
+    image: skGrantImage,
+  },
+  {
+    id: 15,
+    title: 'Development of the client-side, admin panel part for the Kopilka project',
+    tags: ['JavaScript', 'jQuery', 'Html', 'Css', 'Rest API', 'PHP'],
+    year: '2016–2018',
+    image: kopilkaImage,
+  },
 ]
 </script>
 
 <template>
   <section id="projects" class="section works" aria-labelledby="works-title">
     <div class="container works__container">
-      <h2 id="works-title" class="works__title">My works</h2>
+      <h2 id="works-title" class="works__title">My projects</h2>
 
       <ul class="works__list">
         <li v-for="work in works" :key="work.id" class="works__item">
