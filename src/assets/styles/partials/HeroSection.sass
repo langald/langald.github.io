@@ -1,16 +1,17 @@
 @use '@/assets/styles/design-system' as ds
 
-// Figma node 17:134. The top padding is the room for the site header.
+// Figma node 17:134. The site header is above it, in the page flow.
 .hero
   justify-content: center
-  padding-block: 120px 48px
+  // The header is 108px high on phones, and the Figma frame leaves 120px for it
+  padding-block: 12px 48px
 
   @include ds.tablet-up
-    padding-block: 165px 80px
+    padding-block: 0 80px
 
   @include ds.desktop-up
-    // One full screen, but no taller than the 1080px frame
-    min-height: min(100svh, 1080px)
+    // The header and the hero fill one screen, which is no taller than the 1080px frame
+    min-height: calc(min(100svh, 1080px) - ds.$header-height-wide)
     // 183px in Figma, where the content overflows the 1080px frame by 10px
     padding-bottom: 173px
 
@@ -59,11 +60,24 @@
   @include ds.text-style('header4')
   max-width: 616px
 
+// Drawn as a mask, so that it can take another color on hover
 .hero__image
-  display: block
   width: 100%
   max-width: 480px
-  height: auto
+  aspect-ratio: 1
+  background-color: ds.$color-primary
+  mask-image: url('@/assets/images/hero-illustration.svg')
+  mask-position: center
+  mask-repeat: no-repeat
+  mask-size: contain
+  transition: background-color 0.4s ease
+
+  &:hover
+    background-color: ds.$color-accent2
+
+  // This mode replaces background colors, which would hide the picture
+  @media (forced-colors: active)
+    background-color: CanvasText
 
   @include ds.desktop-up
     flex: 1 1 742px

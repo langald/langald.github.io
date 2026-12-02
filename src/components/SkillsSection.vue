@@ -49,7 +49,7 @@ const skills: Skill[] = [
 </script>
 
 <template>
-  <section class="section skills" aria-labelledby="skills-title">
+  <section id="skills" class="section skills" aria-labelledby="skills-title">
     <div class="container skills__container">
       <h2 id="skills-title" class="skills__title">I'm good at this</h2>
 

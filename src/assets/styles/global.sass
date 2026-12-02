@@ -12,6 +12,11 @@
   @each $name, $value in ds.$colors
     --#{$name}: #{$value}
 
+// Anchor links scroll smoothly, unless the user asks for less motion
+@media (prefers-reduced-motion: no-preference)
+  html
+    scroll-behavior: smooth
+
 body
   @include ds.text-style('text')
   color: var(--primary)

@@ -1,0 +1,61 @@
+@use '@/assets/styles/design-system' as ds
+
+// Figma node 54:77. Shown on desktop only.
+.to-top
+  display: none
+
+  @include ds.desktop-up
+    position: fixed
+    right: 40px
+    bottom: 40px
+    z-index: 10
+    display: flex
+    align-items: center
+    gap: 0
+    padding: 0
+    border: 0
+    background: none
+    color: ds.$color-primary
+    cursor: pointer
+    // The text reads from bottom to top, the arrow is above it
+    writing-mode: vertical-rl
+    transform: rotate(180deg)
+    transition: color 0.2s ease, opacity 0.2s ease
+
+    &:hover,
+    &:focus-visible
+      color: ds.$color-accent2
+
+    &:focus-visible
+      outline: 2px solid ds.$color-accent2
+      outline-offset: 4px
+
+.to-top__label
+  @include ds.text-style('text')
+
+// Fade in and out; only opacity, because the button is already transformed
+.to-top-enter-from,
+.to-top-leave-to
+  opacity: 0
+
+// The arrow is a mask, so it takes the color of the button
+.to-top__arrow
+  position: relative
+  flex: none
+  width: 17.405px
+  height: 53.238px
+
+  &::after
+    content: ''
+    position: absolute
+    top: 50%
+    left: 50%
+    width: 53.238px
+    height: 17.405px
+    background-color: currentColor
+    mask: url('@/assets/images/to-top-arrow-mask.svg') center / contain no-repeat
+    // The button is turned by 180deg, so this makes the arrow point up
+    transform: translate(-50%, -50%) rotate(90deg)
+
+    @media (forced-colors: active)
+      background-color: LinkText

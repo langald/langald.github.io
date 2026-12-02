@@ -27,7 +27,7 @@ const works: Work[] = [
 </script>
 
 <template>
-  <section class="section works" aria-labelledby="works-title">
+  <section id="projects" class="section works" aria-labelledby="works-title">
     <div class="container works__container">
       <h2 id="works-title" class="works__title">My works</h2>
 

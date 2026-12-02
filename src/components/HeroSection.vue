@@ -1,7 +1,3 @@
-<script setup lang="ts">
-import heroIllustration from '@/assets/images/hero-illustration.svg'
-</script>
-
 <template>
   <section class="section hero" aria-labelledby="hero-title">
     <div class="container hero__container">
@@ -13,7 +9,7 @@ import heroIllustration from '@/assets/images/hero-illustration.svg'
         <p class="hero__about">I'm a Fullstack Web Developer from Almaty</p>
       </div>
 
-      <img class="hero__image" :src="heroIllustration" width="742" height="742" alt="" />
+      <div class="hero__image" aria-hidden="true"></div>
     </div>
   </section>
 </template>

@@ -1,18 +1,22 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 
-// Placeholders until the sections they will lead to exist
-const links = ['Link1', 'Link2', 'Link3']
+// Each href is the id of a section on the home page
+const links = [
+  { label: 'Skills', href: '#skills' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Contacts', href: '#contacts' },
+]
 </script>
 
 <template>
   <header class="site-header">
     <RouterLink class="site-header__logo" to="/" aria-label="LA, home page">LA</RouterLink>
 
-    <nav aria-label="Main">
+    <nav class="site-header__nav" aria-label="Main">
       <ul class="site-header__links">
-        <li v-for="link in links" :key="link">
-          <a class="site-header__link" href="#" @click.prevent>{{ link }}</a>
+        <li v-for="link in links" :key="link.href">
+          <a class="site-header__link" :href="link.href">{{ link.label }}</a>
         </li>
       </ul>
     </nav>

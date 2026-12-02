@@ -1,28 +1,26 @@
 @use '@/assets/styles/design-system' as ds
 
-// Lies over the first screen, which reserves the space for it
 .site-header
-  position: absolute
-  z-index: 1
-  top: 0
-  left: 50%
-  translate: -50% 0
   display: flex
+  // On narrow screens the links do not fit beside the logo and go under it
+  flex-wrap: wrap
   align-items: center
   justify-content: space-between
-  gap: 16px
+  gap: 8px 16px
   width: 100%
   max-width: 1920px
+  margin-inline: auto
   padding: 24px ds.$gutter
   // The highlight of the last link is wider than the link itself
   overflow-x: clip
 
   @include ds.tablet-up
+    min-height: ds.$header-height-wide
     padding: 40px ds.$gutter-wide
 
 .site-header__logo
   font-family: ds.$font-family-logo
-  font-size: ds.rem(48)
+  font-size: ds.rem(40)
   line-height: normal
   color: ds.$color-accent2
   text-decoration: none
@@ -31,9 +29,12 @@
     padding-inline: 44px
     font-size: ds.rem(68)
 
+.site-header__nav
+  margin-inline-start: auto
+
 .site-header__links
   display: flex
-  gap: 24px
+  gap: 10px
   padding: 0
   list-style: none
 
@@ -41,13 +42,16 @@
     gap: 48px
 
 .site-header__link
-  @include ds.text-style('header5')
+  @include ds.text-style('text')
   position: relative
   // Keeps the ::before layer between the text and the page background
   isolation: isolate
   display: block
   color: ds.$color-primary
   text-decoration: none
+
+  @include ds.tablet-up
+    @include ds.text-style('header5')
 
   // Brush stroke (Figma node 25:469), 148x61 around a 66px wide label at 26px.
   // Sized in em and %, so it follows the font size and the label length.

@@ -6,7 +6,7 @@ const contacts = [
 </script>
 
 <template>
-  <footer class="section site-footer">
+  <footer id="contacts" class="section site-footer">
     <div class="container site-footer__container">
       <ul class="site-footer__contacts">
         <li v-for="contact in contacts" :key="contact.name">
