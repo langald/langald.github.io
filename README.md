@@ -82,8 +82,8 @@ The site is published at <https://langald.github.io/> by the GitHub Actions work
 2. Connect the local project and push:
 
    ```sh
-   git remote add origin git@github.com:langald/langald.github.io.git
-   git push -u origin main
+   git remote add github-origin git@github.com:langald/langald.github.io.git
+   git push -u github-origin main
    ```
 
 3. In the repository, open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.

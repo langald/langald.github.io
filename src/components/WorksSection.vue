@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import inventexImage from '@/assets/images/works/inventex.jpg'
 import goGuideImage from '@/assets/images/works/go-guide.jpg'
 import parkingMeterImage from '@/assets/images/works/parking-meter.jpg'
 import nextEcoEnergyImage from '@/assets/images/works/nextEcoEnergy.jpg'
@@ -27,6 +28,14 @@ const fullStackTags = ['Laravel', 'PHP', 'Backpack']
 const fullStackTitle = 'Development of the server-side, client-side, admin panel parts for the'
 
 const works: Work[] = [
+  {
+    id: 0,
+    title:
+      'Development of the server-side, admin panel, client-side parts for the Inventex ERP project',
+    tags: ['Laravel', 'Vue', 'TypeScript', 'Sass', 'Rest API'],
+    year: '2023 - 2026',
+    image: inventexImage,
+  },
   {
     id: 1,
     title: 'Development of the client-side part for the Go&Guide project',
@@ -129,7 +138,7 @@ const works: Work[] = [
     id: 15,
     title: 'Development of the client-side, admin panel part for the Kopilka project',
     tags: ['JavaScript', 'jQuery', 'Html', 'Css', 'Rest API', 'PHP'],
-    year: '2016–2018',
+    year: '2016 - 2018',
     image: kopilkaImage,
   },
 ]

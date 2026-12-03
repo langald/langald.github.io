@@ -26,8 +26,8 @@ interface Skill {
 }
 
 const skills: Skill[] = [
-  { name: 'Laravel', icon: laravelIcon, width: 100.247, height: 102.293, itemWidth: 100.247 },
   { name: 'Vue', icon: vueIcon, width: 111, height: 96, itemWidth: 111 },
+  { name: 'Laravel', icon: laravelIcon, width: 100.247, height: 102.293, itemWidth: 100.247 },
   { name: 'Nuxt', icon: nuxtIcon, width: 111, height: 74, itemWidth: 111 },
   { name: 'JavaScript', icon: javascriptIcon, width: 100, height: 100, itemWidth: 144 },
   { name: 'TypeScript', icon: typescriptIcon, width: 99, height: 99, itemWidth: 132, inset: true },
@@ -41,7 +41,7 @@ const skills: Skill[] = [
     mask: 'tailwind',
   },
   { name: 'Gulp', icon: gulpIcon, width: 97, height: 97, itemWidth: 97 },
-  { name: 'Astro', icon: astroIcon, width: 70, height: 89, itemWidth: 100 },
+  // { name: 'Astro', icon: astroIcon, width: 70, height: 89, itemWidth: 100 },
   { name: 'Claude Code', icon: claudeCodeIcon, width: 93, height: 93, itemWidth: 160 },
   { name: 'Figma', icon: figmaIcon, width: 53.333, height: 80, itemWidth: 100, mask: 'figma' },
   { name: 'Docker', icon: dockerIcon, width: 96, height: 96, itemWidth: 96 },
